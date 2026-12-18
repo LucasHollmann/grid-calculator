@@ -1,0 +1,319 @@
+:root {
+  --bg: #1b1c22;
+  --panel: #24262f;
+  --panel-2: #2c2f3a;
+  --border: #3a3d4a;
+  --text: #e9eaf0;
+  --muted: #9a9db0;
+  --accent: #5b8cff;
+  --accent-2: #7c5bff;
+  --number-color: #3fa7ff;
+  --date-color: #37c98e;
+  --error-color: #ff5c7a;
+  --empty-color: #4a4d5a;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  user-select: none;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  color: var(--text);
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 4px 9px;
+}
+button:hover { background: #343747; }
+button:active { background: #3a3e52; }
+
+.pill {
+  border-radius: 999px;
+  padding: 5px 14px;
+  font-size: 12.5px;
+}
+
+.main {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+
+.grid-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 16px 16px 6px;
+  min-width: 0;
+  min-height: 0;
+}
+
+.grid-scroll {
+  flex: 1;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--panel);
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.grid-wrap {
+  display: inline-grid;
+  gap: 4px;
+}
+
+.grid-header-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-size: 10px;
+  opacity: 0.55;
+  min-width: 84px;
+  min-height: 26px;
+}
+
+.grid-row-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-size: 10px;
+  opacity: 0.55;
+  min-width: 26px;
+}
+
+.cell {
+  min-width: 84px;
+  min-height: 56px;
+  border-radius: 7px;
+  border: 1.5px solid var(--border);
+  background: var(--panel-2);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 5px 7px;
+  cursor: pointer;
+  position: relative;
+  transition: border-color .1s, box-shadow .1s;
+}
+.cell:hover { border-color: #565a6e; }
+.cell.selected {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(91, 140, 255, 0.35);
+}
+.cell .cell-id {
+  font-size: 10px;
+  color: var(--muted);
+  align-self: flex-start;
+}
+.cell .cell-value {
+  font-size: 15px;
+  font-weight: 600;
+  align-self: flex-end;
+  text-align: right;
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cell.type-number .cell-value { color: var(--number-color); }
+.cell.type-date .cell-value { color: var(--date-color); }
+.cell.type-error .cell-value { color: var(--error-color); }
+.cell.type-empty .cell-value { color: var(--empty-color); }
+
+.calc-panel {
+  width: 320px;
+  flex-shrink: 0;
+  background: var(--panel);
+  border-left: 1px solid var(--border);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+  /* Flex items default to min-height: auto, which lets their content push
+     them taller than the row instead of being clamped to it — so this
+     panel (and its overflow-y) would never actually kick in, and the
+     whole window would overflow instead. min-height: 0 fixes that. */
+  min-height: 0;
+}
+
+.calc-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.selected-info {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.selected-id {
+  font-size: 20px;
+  font-weight: 700;
+}
+.selected-type {
+  font-size: 11px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.resolved-display {
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  min-height: 40px;
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+  word-break: break-word;
+}
+
+.error-display {
+  color: var(--error-color);
+  font-size: 12.5px;
+  min-height: 16px;
+}
+
+.formula-input {
+  width: 100%;
+  height: 72px;
+  min-height: 72px;
+  resize: vertical;
+  background: var(--panel-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-family: 'Cascadia Code', Consolas, monospace;
+  font-size: 14px;
+  user-select: text;
+}
+.formula-input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+.formula-input::placeholder {
+  color: var(--muted);
+  opacity: 0.45;
+}
+/* Custom resize grip (Chromium/Electron only) so it matches the dark
+   theme instead of the default unstyled corner handle. */
+.formula-input::-webkit-resizer {
+  background-color: var(--panel-2);
+  background-image: repeating-linear-gradient(
+    135deg,
+    var(--muted) 0 1.5px,
+    transparent 1.5px 4px
+  );
+  background-position: bottom right;
+  background-size: 11px 11px;
+  background-repeat: no-repeat;
+  border-bottom-right-radius: 8px;
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.key {
+  padding: 10px 0;
+  text-align: center;
+  font-size: 14px;
+  border-radius: 8px;
+}
+.key.fn {
+  font-size: 11.5px;
+  background: #2a2d3a;
+}
+.key.op {
+  background: #343a52;
+}
+.key.danger {
+  background: #4a2630;
+  color: #ffb3bf;
+}
+.key.equals {
+  background: var(--accent);
+  color: white;
+  font-weight: 700;
+}
+.key.equals:hover { background: #4a78e8; }
+.key.wide {
+  grid-column: span 2;
+}
+
+/* Advanced panel: extension to the right of the calc panel, toggled by
+   the "Avançado" button. Hidden by default (width collapsed). */
+.advanced-panel {
+  width: 0;
+  flex-shrink: 0;
+  background: var(--panel);
+  border-left: 1px solid transparent;
+  overflow-x: hidden;
+  overflow-y: auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 0;
+  transition: width .18s ease;
+}
+.advanced-panel.open {
+  width: 260px;
+  padding: 16px;
+  border-left: 1px solid var(--border);
+}
+.advanced-panel h2 {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.adv-section h3 {
+  margin: 0 0 8px;
+  font-size: 11.5px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  font-weight: 600;
+}
+.adv-keypad {
+  grid-template-columns: repeat(3, 1fr);
+}
+.adv-section select {
+  width: 100%;
+  background: var(--panel-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 8px;
+  margin-bottom: 8px;
+}

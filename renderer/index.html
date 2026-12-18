@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';" />
+<title>Grid Calculator</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <main class="main">
+      <section class="grid-panel">
+        <div id="gridScroll" class="grid-scroll">
+          <div id="gridWrap" class="grid-wrap"></div>
+        </div>
+      </section>
+
+      <aside class="calc-panel">
+        <div class="calc-topbar">
+          <div class="selected-info">
+            <span class="selected-id" id="selectedId">—</span>
+            <span class="selected-type" id="selectedType"></span>
+          </div>
+          <button id="advancedToggle" class="pill" type="button">Avançado</button>
+        </div>
+
+        <div class="resolved-display" id="resolvedDisplay">Selecione uma célula</div>
+        <div class="error-display" id="errorDisplay"></div>
+
+        <textarea
+          id="formulaInput"
+          class="formula-input"
+          placeholder="fórmula…"
+          spellcheck="false"
+        ></textarea>
+
+        <div class="keypad">
+          <button class="key" data-insert="(">(</button>
+          <button class="key" data-insert=")">)</button>
+          <button class="key" data-insert="sqrt(" data-paren>√</button>
+          <button class="key" data-insert="^">^</button>
+          <button class="key op" data-action="backspace">⌫</button>
+
+          <button class="key" data-insert="7">7</button>
+          <button class="key" data-insert="8">8</button>
+          <button class="key" data-insert="9">9</button>
+          <button class="key op" data-insert="/">÷</button>
+          <button class="key op danger" data-action="clear">C</button>
+
+          <button class="key" data-insert="4">4</button>
+          <button class="key" data-insert="5">5</button>
+          <button class="key" data-insert="6">6</button>
+          <button class="key op" data-insert="*">×</button>
+          <button class="key" data-insert="%">%</button>
+
+          <button class="key" data-insert="1">1</button>
+          <button class="key" data-insert="2">2</button>
+          <button class="key" data-insert="3">3</button>
+          <button class="key op" data-insert="-">−</button>
+          <button class="key wide" data-insert="0">0</button>
+
+          <button class="key" data-insert=".">.</button>
+          <button class="key op" data-insert="+">+</button>
+          <button class="key equals wide" data-action="commit">=</button>
+        </div>
+      </aside>
+
+      <aside id="advancedPanel" class="advanced-panel">
+        <h2>Avançado</h2>
+
+        <div class="adv-section">
+          <h3>Funções</h3>
+          <div class="keypad adv-keypad">
+            <button class="key fn" data-insert="sin(" data-paren>sin</button>
+            <button class="key fn" data-insert="cos(" data-paren>cos</button>
+            <button class="key fn" data-insert="tan(" data-paren>tan</button>
+            <button class="key fn" data-insert="log(" data-paren>log</button>
+            <button class="key fn" data-insert="ln(" data-paren>ln</button>
+            <button class="key fn" data-insert="round(" data-paren>round</button>
+            <button class="key fn" data-insert="floor(" data-paren>floor</button>
+            <button class="key fn" data-insert="ceil(" data-paren>ceil</button>
+            <button class="key fn" data-insert="min(" data-paren>min</button>
+            <button class="key fn" data-insert="max(" data-paren>max</button>
+            <button class="key fn" data-insert="PI">π</button>
+            <button class="key fn" data-insert="E">e</button>
+          </div>
+        </div>
+
+        <div class="adv-section">
+          <h3>Datas</h3>
+          <div class="keypad adv-keypad">
+            <button class="key fn" data-insert="DATE(" data-paren>DATE</button>
+            <button class="key fn" data-insert="TODAY()" data-cursor-offset="-1">TODAY</button>
+            <button class="key fn" data-insert="DATEADD(" data-paren>DATEADD</button>
+          </div>
+        </div>
+
+        <div class="adv-section">
+          <h3>Presets / fórmulas conhecidas</h3>
+          <select id="presetSelect">
+            <option value="">— escolha um preset —</option>
+            <optgroup label="Financeiro">
+              <option value="1000*(1+0.02*12)">Juros simples: M = C(1+i·n)</option>
+              <option value="1000*(1+0.02)^12">Juros compostos: M = C(1+i)^n</option>
+            </optgroup>
+            <optgroup label="Geometria">
+              <option value="sqrt(3^2+4^2)">Pitágoras: hipotenusa = √(a²+b²)</option>
+              <option value="PI*5^2">Área do círculo: π·r²</option>
+              <option value="2*PI*5">Perímetro do círculo: 2·π·r</option>
+            </optgroup>
+            <optgroup label="Saúde">
+              <option value="70/(1.75^2)">IMC: peso / altura²</option>
+            </optgroup>
+            <optgroup label="Datas">
+              <option value="DATE(2026,12,31)-DATE(2026,1,1)">Dias entre duas datas</option>
+              <option value="TODAY()+30">Somar dias a uma data (hoje + 30)</option>
+              <option value="TODAY()">Hoje</option>
+            </optgroup>
+          </select>
+          <button id="presetInsertBtn" class="pill wide" type="button">Inserir preset</button>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
